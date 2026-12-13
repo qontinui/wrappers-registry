@@ -26,19 +26,19 @@ Trivial changes (typo fixes, single-line documentation tweaks) do not require a 
 
 ## Code style
 
-This repository follows the conventions documented in `CLAUDE.md` (project root). Highlights:
+This repository follows these conventions:
 
 - Edit existing files in preference to creating new ones; keep changes scoped to the task.
 - No comments unless the *why* is non-obvious. Don't narrate what well-named code already says.
 - No backwards-compatibility shims unless explicitly requested.
-- For Python: Black + ruff. For TypeScript/JavaScript: project's Prettier + ESLint config. For Rust: `cargo fmt` + `cargo clippy`.
-- Run the test suite before opening a PR. CI will reject unformatted or lint-failing code.
+- This repository is data, not a code package: `registry.json` is the index and `schemas/wrapper-entry.schema.json` is the JSON Schema each entry must match. The one local check is the validator, `validator/validate.mjs`: run `cd validator && npm install && node validate.mjs` (the README's Validating locally section lists the same commands). It checks the entries against the schema and also rejects duplicate `id`s and `package` values that do not look like npm package names. There is no formatter, linter, type-checker, test suite or pre-commit config here.
+- On a pull request, the `validate` workflow (`.github/workflows/validate.yml`) runs that same validator, but only when the change touches `registry.json`, `schemas/**`, `validator/**` or the workflow file itself. The `qontinui CI` workflow (`.github/workflows/qontinui-ci.yml`) runs on every pull request but is a placeholder that checks nothing. No format, lint, type-check or test runs on a pull request automatically, so run the validator yourself before opening one.
 
 ## Submitting a change
 
 1. Fork the repository and create a feature branch.
 2. Make your change. Add tests where appropriate.
-3. Run the local checks (lint, format, tests) — the per-repo `README` documents the exact commands.
+3. Run the local check (the registry validator) — the Code style section above names the command.
 4. Open a pull request against `main`. Describe the *why* in the PR body, not the *what* — the diff already shows the *what*.
 5. Sign the CLA if the bot prompts you.
 6. A maintainer will review. Expect feedback; we keep the bar high because every change becomes part of the shipped product.
