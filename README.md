@@ -25,6 +25,8 @@ tab.
 
 ## Submitting a wrapper
 
+Outside pull requests are not accepted at present (see [CONTRIBUTING.md](CONTRIBUTING.md)). The steps below are the ones that apply if outside contributions open.
+
 1. Publish your wrapper to npm under a stable scope.
 2. Make sure your package's `package.json` declares a `qontinui.wrapper`
    manifest field — see the
