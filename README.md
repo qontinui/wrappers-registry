@@ -90,7 +90,9 @@ npm install
 node validate.mjs
 ```
 
-The same script runs in CI on every PR via `.github/workflows/validate.yml`.
+The same script runs in CI via `.github/workflows/validate.yml`, on pull
+requests that touch `registry.json`, `schemas/**`, `validator/**` or the
+workflow file itself.
 
 ## Schema versioning
 
