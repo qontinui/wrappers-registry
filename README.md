@@ -34,7 +34,7 @@ Outside pull requests are not accepted at present (see [CONTRIBUTING.md](CONTRIB
    for the exact shape.
 3. Fork this repo, add one entry to `registry.json` matching the
    [schema](schemas/wrapper-entry.schema.json), and open a PR.
-4. Sign the CLA as [CLA.md](CLA.md) §7 describes, if you have not signed it already; [CONTRIBUTING.md](CONTRIBUTING.md) sets out the full terms, the CLA included.
+4. Sign the CLA as [CLA.md](CLA.md) §7 describes, if you have not signed it already; [CONTRIBUTING.md](CONTRIBUTING.md) sets out the contribution terms, and [CLA.md](CLA.md) is the agreement itself.
 5. The PR template walks through the checklist (LICENSE, README, no
    `postinstall`, etc.). Maintainers review and merge.
 
