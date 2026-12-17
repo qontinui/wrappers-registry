@@ -34,7 +34,8 @@ Outside pull requests are not accepted at present (see [CONTRIBUTING.md](CONTRIB
    for the exact shape.
 3. Fork this repo, add one entry to `registry.json` matching the
    [schema](schemas/wrapper-entry.schema.json), and open a PR.
-4. The PR template walks through the checklist (LICENSE, README, no
+4. Sign the CLA as [CLA.md](CLA.md) §7 describes, if you have not signed it already; [CONTRIBUTING.md](CONTRIBUTING.md) sets out the full terms, the CLA included.
+5. The PR template walks through the checklist (LICENSE, README, no
    `postinstall`, etc.). Maintainers review and merge.
 
 A new entry typically appears in users' Browse tabs within 24 hours of
@@ -74,15 +75,9 @@ The `verified: true` flag means the qontinui maintainers have audited
 the wrapper's source and behavior. The runner shows a verified badge in
 the Browse tab.
 
-Everything without the flag is **community-submitted** — it passed the
-PR review (LICENSE present, no `postinstall`, README documents the
-action list, declared transport works in our smoke test) but the
-maintainers haven't deeply audited the code. Treat community wrappers
-the way you'd treat any npm dependency: read the source, check the
-issues, install with eyes open.
+Everything without the flag is unverified: it passed the review of the change that added it (LICENSE present, no `postinstall`, README documents the action list, declared transport works in our smoke test), but the maintainers haven't deeply audited the code. Treat unverified wrappers the way you'd treat any npm dependency: read the source, check the issues, install with eyes open.
 
-To request the verified badge for your wrapper, ping a maintainer in a
-follow-up issue once your PR is merged.
+To request the verified badge for a listed wrapper, open an issue in this repo naming the entry's `id`.
 
 ## Validating locally
 
